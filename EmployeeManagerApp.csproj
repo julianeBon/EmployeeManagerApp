@@ -1,10 +1,18 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- For Mac: keeps my database password out of the project -->
+    <UserSecretsId>4146038d-8c62-4f44-9172-d900181c5530</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="EmployeeManagerApp.Tests\**" />
+    <EmbeddedResource Remove="EmployeeManagerApp.Tests\**" />
+    <None Remove="EmployeeManagerApp.Tests\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
